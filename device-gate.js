@@ -13,9 +13,11 @@
 
   // iPadOS can identify itself as a Mac. Its physical screen is still tablet-sized.
   var isIPadOS = /macintosh/i.test(userAgent) && touchCapable && shortestScreenSide >= 600;
+  var isAndroidTablet =
+    /android/i.test(userAgent) && !/mobile/i.test(userAgent) && shortestScreenSide >= 600;
   var isTablet =
     /ipad|tablet|kindle|silk|playbook/i.test(userAgent) ||
-    (/android/i.test(userAgent) && !/mobile/i.test(userAgent)) ||
+    isAndroidTablet ||
     isIPadOS;
 
   // The screen-size fallback also catches phones using a browser's "Desktop site" mode.
