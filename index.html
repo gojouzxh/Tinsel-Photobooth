@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>tinsel photobooth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=Pacifico&family=Caveat:wght@700&family=Playfair+Display:wght@900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-s="idle" data-auth="out" data-o="p">
+    <div class="bg"></div>
+    <div class="grain"></div>
+    <header class="nav">
+      <b class="logo"><i>★</i> tinsel</b>
+      <div class="navr">
+        <div class="me" id="me">
+          <img id="av" alt="" referrerpolicy="no-referrer" hidden />
+          <span id="nm"></span>
+          <button id="signout" class="ghost sm" type="button">Sign out</button>
+        </div>
+        <button id="fbopen" class="ghost sm" type="button" aria-label="Send feedback">
+          <span class="fb-heart" aria-hidden="true"></span><span class="fb-word">Feedback</span>
+        </button>
+        <button id="snd" class="ghost sm" type="button">Sound on</button>
+      </div>
+    </header>
+
+    <dialog id="fbbox" aria-labelledby="fbtitle">
+      <form id="fbform">
+        <h3 id="fbtitle">How was your <em>visit?</em></h3>
+        <div class="faces" role="radiogroup" aria-label="Your rating">
+          <label><input type="radio" name="rating" value="Love it" checked /><span><b></b>Love it</span></label>
+          <label><input type="radio" name="rating" value="It's good" /><span><b></b>It's good</span></label>
+          <label><input type="radio" name="rating" value="Needs work" /><span><b></b>Needs work</span></label>
+        </div>
+        <textarea name="message" rows="4" maxlength="1000" required aria-label="Your message" placeholder="Tell us something sweet, or what to fix…"></textarea>
+        <input type="email" name="email" aria-label="Your email (optional)" placeholder="Your email, if you want a reply (optional)" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden />
+        <small>Sends your rating, message and first name to the booth owner. Never your photos.</small>
+        <p id="fbnote" role="status"></p>
+        <div class="fb-row">
+          <button id="fbclose" class="ghost sm" type="button">Close</button>
+          <button id="fbsend" class="btn" type="submit">Send</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section id="gate" class="gate">
+      <div class="card rise">
+        <b class="logo"><i>★</i> tinsel</b>
+        <h2>Step into <em>the booth.</em></h2>
+        <p>
+          Sign in with Google to get your own strips. We only use your name and photo to say hello,
+          and your photos never leave your device.
+        </p>
+        <div id="gbtn"></div>
+        <div id="gnote" role="status"></div>
+      </div>
+    </section>
+
+    <nav class="side" aria-label="Choose how to add photos">
+      <button type="button" data-view="booth" aria-current="page"><span aria-hidden="true"></span>Booth</button>
+      <button type="button" data-view="upload"><span aria-hidden="true"></span>Upload</button>
+    </nav>
+
+    <section id="up" class="wrap">
+      <section class="copy">
+        <span class="pill"><i></i>No camera needed</span>
+        <h1>
+          <span class="l"><span style="--d: 0.05s">your</span></span>
+          <span class="l a"><span style="--d: 0.15s">photos.</span></span>
+        </h1>
+        <p>Add photos from your device, then choose a frame design. Your photos never leave your device.</p>
+        <div class="opts">
+          <div class="useg" id="ushape" role="group" aria-label="Photo shape">
+            <button type="button" data-v="p" class="on">Portrait</button>
+            <button type="button" data-v="l">Landscape</button>
+          </div>
+          <div class="useg" id="ucount" role="group" aria-label="Number of photos">
+            <button type="button" data-v="3">3 photos</button>
+            <button type="button" data-v="6" class="on">6 photos</button>
+            <button type="button" data-v="8">8 photos</button>
+          </div>
+        </div>
+        <div class="cta">
+          <button id="uadd" class="btn" type="button">Add photos</button>
+          <button id="umake" class="btn ghost" type="button" disabled>Choose a design</button>
+          <button id="uclear" class="ghost sm" type="button">Clear</button>
+        </div>
+        <input id="ufile" type="file" accept="image/*" multiple hidden />
+        <p id="umsg" role="status"></p>
+      </section>
+      <section class="stage">
+        <div id="slots"></div>
+      </section>
+    </section>
+
+    <main class="wrap">
+      <section class="copy">
+        <span class="pill rise" style="--d: 0.05s"><i></i><span id="hi">Booth open</span></span>
+        <h1>
+          <span class="l"><span id="h1" style="--d: 0.1s">8 poses.</span></span>
+          <span class="l"><span id="h2" style="--d: 0.2s">2 strips.</span></span>
+          <span class="l a"><span style="--d: 0.3s">one take.</span></span>
+        </h1>
+        <p id="intro" class="rise" style="--d: 0.45s">
+          Eight prompts, eight flashes. Hold each pose until the bar fills, then your
+          strips print right out of the booth.
+        </p>
+        <div class="opts rise" style="--d: 0.5s">
+          <div class="orient" role="group" aria-label="Camera shape">
+            <button type="button" data-o="p" class="on">Portrait</button>
+            <button type="button" data-o="l">Landscape</button>
+          </div>
+          <div class="seg" id="cnt" role="group" aria-label="Number of shots">
+            <button type="button" data-n="3">3 shots</button>
+            <button type="button" data-n="6">6 shots</button>
+            <button type="button" data-n="8" class="on">8 shots</button>
+          </div>
+        </div>
+        <div class="fwrap rise" style="--d: 0.55s">
+          <small id="flabel">Filter</small>
+          <div class="fchips" id="fchips" role="radiogroup" aria-labelledby="flabel"></div>
+        </div>
+        <div class="cta rise" style="--d: 0.6s">
+          <button id="go" class="btn" type="button">
+            Start the booth
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+          <ul class="facts">
+            <li id="f1">8 shots</li>
+            <li id="f2">80 sec</li>
+            <li>Full color</li>
+          </ul>
+        </div>
+        <div id="msg" role="alert"></div>
+      </section>
+
+      <section class="stage rise" style="--d: 0.25s">
+        <div class="float">
+          <div class="tilt">
+            <div class="frame">
+              <div class="screen">
+                <video id="v" playsinline muted></video>
+                <b id="fxt" class="fx-t"></b>
+                <b id="fxv" class="fx-v"></b>
+                <div id="ph">
+                  <div>Turning on your camera<small>Allow camera access when your browser asks</small></div>
+                </div>
+                <div class="hud"><span id="rec">● Standby</span><span id="tm"></span><span id="ct">0/8</span></div>
+                <div id="big"></div>
+                <div id="flash"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap" id="cap" aria-live="polite">&nbsp;</div>
+        <div class="thumbs" id="thumbs"></div>
+      </section>
+    </main>
+
+    <section id="out" class="wrap">
+      <section class="copy">
+        <span class="pill"><i></i>Printed</span>
+        <h1>
+          <span class="l"><span style="--d: 0.05s">your</span></span>
+          <span class="l a"><span style="--d: 0.15s">strips.</span></span>
+        </h1>
+        <p id="st">Printing your strips…</p>
+        <div class="picker" id="picker">
+          <small id="plabel">Pick a frame</small>
+          <div class="chips" id="chips" role="radiogroup" aria-labelledby="plabel"></div>
+        </div>
+        <div class="cta">
+          <button id="dl" class="btn" type="button" disabled>Download</button>
+          <button id="again" class="btn ghost" type="button" disabled>Take again</button>
+        </div>
+      </section>
+      <section class="stage">
+        <div class="float">
+          <div class="tilt">
+            <div class="booth">
+              <div class="bar"><small>tinsel photobooth</small><span class="led"></span></div>
+              <div class="slot"></div>
+              <div class="rail" id="rail"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span>8 poses • 2 strips • full color • flash • no sign-up • </span
+        ><span>8 poses • 2 strips • full color • flash • no sign-up • </span>
+      </div>
+    </div>
+    <script src="frames.js"></script>
+    <script src="filters.js"></script>
+    <script src="designs.js"></script>
+    <script src="script.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer onload="initAuth()"></script>
+  </body>
+</html>
