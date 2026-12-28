@@ -1304,3 +1304,88 @@ body[data-auth="in"][data-view="upload"]:not([data-s="done"]) #up {
   background: rgba(0, 0, 0, 0.7);
   color: #fff;
 }
+/* --- Start button: bigger, brighter and kept on screen --- */
+main .copy .cta {
+  position: sticky;
+  bottom: 62px; /* just above the scrolling ticker */
+  z-index: 5;
+}
+#go {
+  padding: 19px 44px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #140d04;
+  background: linear-gradient(180deg, #ffd9a0, #ff9a2e);
+  border: 2px solid #fff;
+}
+#go:disabled {
+  opacity: 0.7;
+}
+.ticker {
+  background: var(--bg);
+}
+
+/* --- Bigger camera in landscape (desktop and laptop) --- */
+@media (min-width: 901px) {
+  body[data-o="l"] .nav,
+  body[data-o="l"] .wrap:not(#out) {
+    max-width: 1380px;
+  }
+  body[data-o="l"] main.wrap {
+    grid-template-columns: minmax(0, 1fr) clamp(480px, min(52vw, 105vh), 720px);
+    gap: 44px;
+  }
+  body[data-o="l"] main h1 {
+    font-size: clamp(54px, 6.4vw, 96px);
+  }
+}
+
+/* --- Filters panel, opened from the side bar --- */
+.side button[aria-expanded="true"] {
+  background: var(--fg);
+  color: #14100a;
+}
+#fpanel {
+  position: fixed;
+  left: 104px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 7;
+  width: 196px;
+  max-height: 84vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(14, 19, 27, 0.95);
+  color: #f4f1ea;
+}
+#fpanel .fchips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 3px;
+}
+#fpanel .fchip {
+  width: auto;
+}
+body[data-auth="out"] #fpanel,
+body[data-s="shoot"] #fpanel,
+body[data-s="dev"] #fpanel {
+  display: none;
+}
+@media (max-width: 700px) {
+  #fpanel {
+    position: static;
+    transform: none;
+    width: auto;
+    max-height: none;
+    margin: 10px 14px 0;
+  }
+  #fpanel .fchips {
+    display: flex;
+  }
+  #fpanel .fchip {
+    width: 72px;
+  }
+}
