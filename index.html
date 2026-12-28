@@ -11,7 +11,6 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body data-s="idle" data-auth="out" data-o="p">
-    <script src="device-gate.js"></script>
     <div class="bg"></div>
     <div class="grain"></div>
     <header class="nav">
@@ -65,7 +64,13 @@
     <nav class="side" aria-label="Choose how to add photos">
       <button type="button" data-view="booth" aria-current="page"><span aria-hidden="true"></span>Booth</button>
       <button type="button" data-view="upload"><span aria-hidden="true"></span>Upload</button>
+      <button type="button" id="fbtn" aria-expanded="false" aria-controls="fpanel"><span aria-hidden="true">◐</span>Filters</button>
     </nav>
+
+    <div class="fwrap" id="fpanel" hidden>
+      <small id="flabel">Filter</small>
+      <div class="fchips" id="fchips" role="radiogroup" aria-labelledby="flabel"></div>
+    </div>
 
     <section id="up" class="wrap">
       <section class="copy">
@@ -121,10 +126,6 @@
             <button type="button" data-n="6">6 shots</button>
             <button type="button" data-n="8" class="on">8 shots</button>
           </div>
-        </div>
-        <div class="fwrap rise" style="--d: 0.55s">
-          <small id="flabel">Filter</small>
-          <div class="fchips" id="fchips" role="radiogroup" aria-labelledby="flabel"></div>
         </div>
         <div class="cta rise" style="--d: 0.6s">
           <button id="go" class="btn" type="button">
@@ -213,7 +214,28 @@
     <script src="frames.js"></script>
     <script src="filters.js"></script>
     <script src="designs.js"></script>
+    <script src="myframes.js"></script>
     <script src="script.js"></script>
+    <script>
+      /* Filters button under Upload: opens the panel beside the side bar */
+      (() => {
+        const btn = document.getElementById("fbtn"),
+          panel = document.getElementById("fpanel"),
+          booth = document.querySelector('.side [data-view="booth"]');
+        const show = (on) => {
+          panel.hidden = !on;
+          btn.setAttribute("aria-expanded", on);
+        };
+        btn.onclick = () => {
+          const open = panel.hidden;
+          const { view, s } = document.body.dataset;
+          if (open && (view === "upload" || s === "done")) booth.click();
+          show(open);
+        };
+        document.querySelectorAll(".side [data-view], #go, #signout").forEach((el) => el.addEventListener("click", () => show(false)));
+        addEventListener("keydown", (e) => e.key === "Escape" && show(false));
+      })();
+    </script>
     <script src="https://accounts.google.com/gsi/client" async defer onload="initAuth()"></script>
   </body>
 </html>
