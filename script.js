@@ -829,7 +829,7 @@ fbForm.onsubmit = async (e) => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(fbForm));
   if (!d.message.trim()) {
-    fbNote.textContent = "Write a little message first 🥺";
+    fbNote.textContent = "Write a little message first ";
     return;
   }
   if (!d.email) delete d.email;
@@ -846,7 +846,7 @@ fbForm.onsubmit = async (e) => {
     const out = await res.json();
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "not sent");
     fbForm.reset();
-    fbNote.textContent = "Sent! Thank you 💖";
+    fbNote.textContent = "Sent! Thank you ";
   } catch (err) {
     // the typed message stays in the box, so they can try again
     console.warn("Feedback not sent:", err.message);
